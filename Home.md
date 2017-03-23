@@ -56,7 +56,9 @@ Suppose your input query sequences (both are protein sequences) are in a file ca
 (a) Prepare sequences with _fastdb_ for subsequent alignment with _fastal_.
 * ./fastdb [options] [reference formatted database name] [fasta-sequence-file(s)]
       
-     -- e.g. _./fastdb COG_formatted COG.fasta_
+     -- e.g. _./fastdb -p COG_formatted COG.fasta_   
+
+  (note you need -p for protein sequences, for nucleotide sequences omit the -p)
 
 (b) Now align the query.fasta sequences against the COG_formatted
 * ./fastal -P [# cores to use ] -K [parsing limit for HSPs] -E [e-value cutoff] -S [score cutoff] -o [outputFile] [reference formatted database name] [input file]
