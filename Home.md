@@ -43,8 +43,8 @@ Download the latest release and unzip the downloaded file, which will generate a
 The recommended usage is with the optional e-value and bit-score cutoffs, top hits and with as many threads as there are cores.
 
 ###### SUPPORTED ALIGNMENT TYPES:
-* Protein - Protein (blastp): fastal [options] -o outputFile amino-acid-lastdb-name amino-acid-fasta-sequence-file(s)
-* DNA - DNA         (blastn): fastal [options] -o outputFile DNA-lastdb-name DNA-fasta-sequence-file(s)
+* Protein - Protein (blastp like): fastal [options] -o outputFile amino-acid-lastdb-name amino-acid-fasta-sequence-file(s)
+* DNA - DNA         (blastn like): fastal [options] -o outputFile DNA-lastdb-name DNA-fasta-sequence-file(s)
 
 ###### INPUT FILE CASES: 
 
@@ -52,17 +52,17 @@ The recommended usage is with the optional e-value and bit-score cutoffs, top hi
 
 Example usage:
 
-protein to protein (BLASTP) (fasta-input) (fasta-database)
+protein to protein (BLASTP like) (fasta-input) (fasta-database)
 * fastal [options] -o outputFile -P 24 amino-acid-fasta-database amino-acid-fasta 
 
 -P (number of threads)
 
-nucleotide to nucleotide (BLASTN) (fasta-input) (fasta-database)
+nucleotide to nucleotide (BLASTN like) (fasta-input) (fasta-database)
 * lastal+ [options] -o outputFile -P 24 nucleotide-database-fasta nucleotide-fasta 
 
 -P (number of threads)
 
-nucleotide to nucleotide (BLASTN) (fastq-input) (fastq-database)
+nucleotide to nucleotide (BLASTN like) (fastq-input) (fastq-database)
 * lastal+ [options] -o outputFile -P 24 -F -Q 3 nucleotide-database-fastq nucleotide-fastq
 
 -P (number of threads)
