@@ -63,7 +63,7 @@ Suppose your input query sequences (both are protein sequences) are in a file ca
 
     -- e.g. _./fastal -P 3 -K 10 -E 1e-6 -S 20 -o output_file COG_formatted query.fasta_
 
-Example usage:
+###### EXAMPLE USAGE:
 
 protein to protein (BLASTP like) (fasta-input) (fasta-database)
 * fastal [options] -o outputFile -P 24 amino-acid-fasta-database amino-acid-fasta 
