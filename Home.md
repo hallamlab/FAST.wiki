@@ -48,14 +48,18 @@ The recommended usage is with the optional e-value and bit-score cutoffs, top hi
 
 ###### INPUT FILE CASES: 
 
-* All alignment in FAST must be from matching file types. Therefore to align a FASTA input file, the reference database must have been formatted from a FASTA file and similarly to align a FASTQ input file, the reference database must have been formatted from a FASTQ file. FASTA and FASTQ alignment guidelines are given below. Please do not attempt to mix FASTA and FASTQ inputs and databases as that is an unsupported action.
+* All alignment between two files must be from matching file types, e.g., either both target (or reference) database and the query (or input) sequences are both of nucleotide or protein. Before aligning a FASTA query, the reference database must have been formatted from a FASTA file, using _fastdb_, and similarly to align a FASTQ input file, the reference database must have been formatted, using _fastdb_, from a FASTQ file. FASTA and FASTQ alignment guidelines are given below. Please do not attempt to mix FASTA and FASTQ inputs and databases as that is an unsupported action.
 
-###### USAGE EXAMPLE: 
+###### SIMPLE QUICK START USE EXAMPLE:
+Suppose your input query sequences (both are protein sequences) are in a file called "query.fasta" and your reference sequences are in a file called "COG.fasta", both are in FASTA format.
+
+(a) Prepare sequences with _fastdb_ for subsequent alignment with _fastal_.
 * ./fastdb [options] [reference formatted database name] [fasta-sequence-file(s)]
-Prepare sequences for subsequent alignment with fastal.
+ -- e.g. ./fastdb COG_formatted COG.fasta
 
-* ./fastal -P [as many cores] -K [parsing limit for HSPs] -E [e-value cutoff] -S [score cutoff] -o [outputFile] [reference formatted database name] [input file]
-Perform alignments
+(b) Now align the query.fasta sequences against the COG_formatted
+* ./fastal -P [# cores to use ] -K [parsing limit for HSPs] -E [e-value cutoff] -S [score cutoff] -o [outputFile] [reference formatted database name] [input file]
+-- e.g. ./fastal -P 3 -K 10 -E 1e-6 -S 20 -o output_file_name COG_formatted query.fasta 
 
 Example usage:
 
