@@ -61,7 +61,7 @@ Suppose your input query sequences (both are protein sequences) are in a file ca
 (b) Now align the query.fasta sequences against the COG_formatted
 * ./fastal -P [# cores to use ] -K [parsing limit for HSPs] -E [e-value cutoff] -S [score cutoff] -o [outputFile] [reference formatted database name] [input file]
 
-    -- e.g. _./fastal -P 3 -K 10 -E 1e-6 -S 20 -o output_file_name COG_formatted query.fasta _
+    -- e.g. _./fastal -P 3 -K 10 -E 1e-6 -S 20 -o output_file COG_formatted query.fasta_
 
 Example usage:
 
