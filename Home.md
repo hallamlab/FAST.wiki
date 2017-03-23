@@ -50,6 +50,13 @@ The recommended usage is with the optional e-value and bit-score cutoffs, top hi
 
 * All alignment in FAST must be from matching file types. Therefore to align a FASTA input file, the reference database must have been formatted from a FASTA file and similarly to align a FASTQ input file, the reference database must have been formatted from a FASTQ file. FASTA and FASTQ alignment guidelines are given below. Please do not attempt to mix FASTA and FASTQ inputs and databases as that is an unsupported action.
 
+###### USAGE EXAMPLE: 
+* ./fastdb [options] [reference formatted database name] [fasta-sequence-file(s)]
+Prepare sequences for subsequent alignment with fastal.
+
+* ./fastal -P [as many cores] -K [parsing limit for HSPs] -E [e-value cutoff] -S [score cutoff] -o [outputFile] [reference formatted database name] [input file]
+Perform alignments
+
 Example usage:
 
 protein to protein (BLASTP like) (fasta-input) (fasta-database)
@@ -69,12 +76,6 @@ nucleotide to nucleotide (BLASTN like) (fastq-input) (fastq-database)
 
 -Q (input format) 0=fasta, 1=fastq-sanger, 2=fastq-solexa, 3=fastq-illumina, 4=prb, 5=PSSM (0, FASTA by default)
 
-###### USAGE EXAMPLE: 
-* ./fastdb [options] [reference formatted database name] [fasta-sequence-file(s)]
-Prepare sequences for subsequent alignment with lastal.
-
-* ./fastal -P [as many cores] -K [parsing limit for HSPs] -E [e-value cutoff] -S [score cutoff] -o [outputFile] [reference formatted database name] [input file]
-Perform alignments
 
 ###### FAST Options
 
